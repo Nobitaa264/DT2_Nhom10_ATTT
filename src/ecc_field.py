@@ -1,6 +1,6 @@
 """
 Module cài đặt toán học đường cong Elliptic trên trường hữu hạn nguyên tố F_p.
-Tác giả: [Họ tên - MSSV] (Thành viên 1 – Toán học ECC).
+Tác giả: Trương Gia Thịnh - 3120224138 (Thành viên 1 – Toán học ECC).
 
 Phương trình Weierstrass rút gọn:
     y^2 ≡ x^3 + a*x + b (mod p), với p > 3 là số nguyên tố.
@@ -342,11 +342,6 @@ class EllipticCurve:
         x1, y1 = pt1.x, pt1.y
         x2, y2 = pt2.x, pt2.y
 
-        if x1 == x2 and (y1 + y2) % self.p == 0:
-            lines.append(f"Vì x1 = x2 = {x1} và y1 + y2 = {y1 + y2} ≡ 0 (mod {self.p}), Q = -P.")
-            lines.append("Suy ra P + Q = O (Điểm vô cực).")
-            return "\n".join(lines)
-
         if x1 == x2 and y1 == y2:
             if y1 == 0:
                 lines.append("Vì P = Q và y1 = 0 nên tiếp tuyến thẳng đứng => 2P = O.")
@@ -359,6 +354,10 @@ class EllipticCurve:
             lines.append(f"  λ = (3*x1^2 + a) * (2*y1)^(-1) mod {self.p}")
             lines.append(f"    = (3*{x1}^2 + {self.a}) * ({den})^(-1) mod {self.p}")
             lines.append(f"    = {num} * {inv} mod {self.p} = {lam}")
+        elif x1 == x2 and (y1 + y2) % self.p == 0:
+            lines.append(f"Vì x1 = x2 = {x1} và y1 + y2 = {y1 + y2} ≡ 0 (mod {self.p}), Q = -P.")
+            lines.append("Suy ra P + Q = O (Điểm vô cực).")
+            return "\n".join(lines)
         else:
             num = (y2 - y1) % self.p
             den = (x2 - x1) % self.p

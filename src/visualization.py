@@ -1,6 +1,6 @@
 """
 Module trực quan hóa đồ thị điểm đường cong Elliptic và biểu đồ benchmark.
-Tác giả: [Họ tên - MSSV] (Thành viên 1 – Đồ thị ECC) & [Họ tên - MSSV] (Thành viên 5 – Biểu đồ Benchmark).
+Tác giả: Trương Gia Thịnh - 3120224138 (Thành viên 1 – Đồ thị ECC) & [Họ tên - MSSV] (Thành viên 5 – Biểu đồ Benchmark).
 
 Sử dụng API hướng đối tượng thuần túy `matplotlib.figure.Figure` (không qua state-machine
 toàn cục `matplotlib.pyplot`) để đảm bảo an toàn đa luồng tuyệt đối (thread-safe) khi
