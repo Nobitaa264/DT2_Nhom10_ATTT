@@ -1,6 +1,6 @@
 """
 Giao diện đồ họa (GUI) bằng Tkinter + Matplotlib hướng đối tượng nhúng trực tiếp.
-Tác giả: [Họ tên - MSSV] (Thành viên 6 – Tích hợp hệ thống).
+Tác giả: Nguyễn Đình Minh Đạt - 3120224028 (Thành viên 6 – Tích hợp hệ thống).
 
 Đặc điểm:
 - Sử dụng `matplotlib.figure.Figure` hướng đối tượng thuần túy (không dùng `matplotlib.pyplot`

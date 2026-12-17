@@ -1,7 +1,7 @@
 """
 Chương trình chính cho Dự án Đề tài 10 (Nhóm 2):
 Mật mã đường cong Elliptic (ECC) – Giao thức ECDH – So sánh ECC với RSA & Phòng chống MITM.
-Tác giả: [Họ tên - MSSV] (Thành viên 6 – Tích hợp hệ thống).
+Tác giả: Nguyễn Đình Minh Đạt - 3120224028 (Thành viên 6 – Tích hợp hệ thống).
 
 Chạy giao diện đồ họa (mặc định, hiển thị cửa sổ mới & vẽ đồ thị trực tiếp):
     python main.py

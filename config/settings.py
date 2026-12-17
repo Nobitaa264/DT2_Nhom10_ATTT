@@ -1,6 +1,6 @@
 """
 Cấu hình trung tâm cho dự án Đề tài 10: ECC - ECDH - RSA.
-Tác giả: [Họ tên - MSSV] (Thành viên 6 – Tích hợp hệ thống).
+Tác giả: Nguyễn Đình Minh Đạt - 3120224028 (Thành viên 6 – Tích hợp hệ thống).
 Chứa các tham số đường cong mẫu, cấu hình benchmark, đường dẫn lưu minh chứng
 và tiện ích cấu hình UTF-8 an toàn cho Windows Console.
 """

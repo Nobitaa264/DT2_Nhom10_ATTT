@@ -1,6 +1,6 @@
 """
 Module mô phỏng tấn công Man-in-the-Middle (MITM) vào giao thức ECDH không xác thực.
-Tác giả: [Họ tên - MSSV] (Thành viên 6 – Bảo mật giao thức, MITM và Phòng chống).
+Tác giả: Nguyễn Đình Minh Đạt - 3120224028 (Thành viên 6 – Bảo mật giao thức, MITM và Phòng chống).
 
 PHẠM VI:
     Mô phỏng hoàn toàn cục bộ trong bộ nhớ (Alice, Bob, Mallory),

@@ -1,6 +1,6 @@
 """
 Module mô hình hóa mối đe dọa (Threat Model) cho giao thức trao đổi khóa ECDH.
-Tác giả: [Họ tên - MSSV] (Thành viên 6 – Bảo mật giao thức, MITM và Phòng chống).
+Tác giả: Nguyễn Đình Minh Đạt - 3120224028 (Thành viên 6 – Bảo mật giao thức, MITM và Phòng chống).
 
 Tài liệu tham chiếu:
 - NIST SP 800-56A (Key Establishment Using Discrete Logarithm Cryptography)
