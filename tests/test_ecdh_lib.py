@@ -1,6 +1,6 @@
 """
 Kiểm thử giao thức ECDH chuẩn SECP256R1 bằng thư viện `cryptography` (Phiên bản B).
-Tác giả: [Họ tên - MSSV] (Thành viên 4 – ECDH bằng thư viện).
+Tác giả: Phạm Huy Hoàng - 3120224062 (Thành viên 2 – Kiểm định và báo cáo).
 """
 
 import os

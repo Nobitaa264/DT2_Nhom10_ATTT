@@ -1,6 +1,6 @@
 """
 Kiểm thử mô phỏng tấn công MITM vào ECDH không xác thực.
-Tác giả: Nguyễn Đình Minh Đạt - 3120224028 (Thành viên 6 – Bảo mật giao thức, MITM và Phòng chống).
+Tác giả: Phạm Huy Hoàng - 3120224062 (Thành viên 2 – Kiểm định và báo cáo).
 """
 
 from src.mitm_attack import simulate_mitm_attack
