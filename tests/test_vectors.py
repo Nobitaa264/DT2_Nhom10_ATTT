@@ -1,6 +1,6 @@
 """
 Kiểm thử đối chiếu với test vector độc lập, RFC 5869 (HKDF-SHA256), đường cong phụ và trực quan hóa.
-Tác giả: [Họ tên - MSSV] (Thành viên 2 – Kiểm định và báo cáo).
+Tác giả: Phạm Huy Hoàng - 3120224062 (Thành viên 2 – Kiểm định và báo cáo).
 """
 
 from cryptography.hazmat.primitives import hashes

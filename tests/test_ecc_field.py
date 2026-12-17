@@ -1,6 +1,6 @@
 """
 Kiểm thử toán học đường cong Elliptic trên trường hữu hạn nhỏ.
-Tác giả: [Họ tên - MSSV] (Thành viên 2 – Kiểm định và báo cáo).
+Tác giả: Phạm Huy Hoàng - 3120224062 (Thành viên 2 – Kiểm định và báo cáo).
 """
 
 import pytest
