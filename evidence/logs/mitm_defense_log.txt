@@ -1,0 +1,36 @@
+========================================================================
+MÔ PHỎNG PHÒNG CHỐNG MITM BẰNG CHỮ KÝ SỐ ECDSA (GẮN NGỮ CẢNH PHIÊN)
+========================================================================
+Phiên giao tiếp (Session ID)    : SESSION-7DE785E1022B
+Nguồn khóa định danh tin cậy    : data/demo_keys/ (đã đối chiếu demo_fingerprints.txt)
+Fingerprint khóa định danh Alice: 7D8F:3A50:9B4D:0E59:DBA7:E73D:E4A3:422D
+Fingerprint khóa định danh Bob  : 494C:D7D7:EAFC:231B:59CF:56C3:FA9C:FBFF
+
+[Thử nghiệm 1] Mallory thay thế khóa ECDH của Alice bằng khóa của Mallory:
+  Kết quả xác minh tại Bob : ĐÃ PHÁT HIỆN & TỪ CHỐI
+  Thông báo hệ thống       : Xác minh chữ ký ECDSA của Alice THẤT BẠI! Khóa công khai ECDH đã bị thay thế hoặc chữ ký giả mạo.
+  Hành động                : Hủy phiên ngay lập tức, không thiết lập shared secret.
+
+[Thử nghiệm 2] Giao tiếp hợp lệ giữa Alice và Bob (không có giả mạo):
+  Bob xác minh chữ ký Alice: HỢP LỆ
+  Alice xác minh chữ ký Bob: HỢP LỆ
+  Shared secret khớp nhau  : CÓ (32 bytes)
+  Gói tin dữ liệu (seq=1)  : salt=f2b7633a1ce1526a63a18a22..., nonce=06c28beff7e93e250d1d27c0
+  Bản rõ gửi đi            : Giao dich da duoc xac thuc an toan bang ECDSA + ECDH.
+  Bản rõ Bob giải mã được  : Giao dich da duoc xac thuc an toan bang ECDSA + ECDH.
+
+[Thử nghiệm 3] Mallory phát lại (Replay) đúng gói tin khóa hợp lệ cũ của Alice:
+  Kết quả kiểm tra tại Bob : ĐÃ CHẶN PHÁT LẠI (Replay Blocked)
+
+--- BẢNG SO SÁNH TRƯỚC VÀ SAU PHÒNG THỦ MITM ---
+Tiêu chí                 | ECDH không xác thực          | ECDH có xác thực bằng ECDSA             
+--------------------------------------------------------------------------------------------------
+Trao đổi khóa            | Thành công                   | Thành công nếu chữ ký & ngữ cảnh hợp lệ 
+Nguy cơ thay thế khóa    | Có (không bị phát hiện)      | Bị phát hiện ngay lập tức               
+MITM                     | Thành công (đọc & sửa tin)   | Bị từ chối (hủy phiên an toàn)          
+Xác thực danh tính       | Không                        | Có, dựa trên khóa định danh tin cậy     
+Chống phát lại (Replay)  | Không                        | Có, nhờ gắn Session ID & bộ nhớ phiên   
+Kết quả                  | Không an toàn trước MITM     | Phòng chống MITM trong mô hình giả định 
+
+LƯU Ý QUAN TRỌNG: ECDSA chỉ bảo vệ được ECDH khi khóa công khai xác minh
+của đối phương đã được tin cậy trước (qua CA/PKI hoặc kiểm tra fingerprint ngoài băng).

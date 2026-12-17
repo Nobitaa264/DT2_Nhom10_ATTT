@@ -1,0 +1,59 @@
+========================================================================
+MÔ HÌNH MỐI ĐE DỌA (THREAT MODEL) – GIAO THỨC ECDH
+========================================================================
+1. Tài sản cần bảo vệ:
+   - Khóa bí mật chung (Shared Secret S) thiết lập giữa Alice và Bob.
+   - Khóa phiên đối xứng (AES-256-GCM key) dẫn xuất từ HKDF-SHA256.
+   - Khóa riêng định danh dài hạn (ECDSA Identity Private Key) của Alice và Bob.
+   - Nội dung thông điệp mật truyền giữa Alice và Bob.
+2. Mục tiêu bảo mật (Confidentiality, Integrity, Authentication, Availability):
+   - Tính bí mật (Confidentiality): Chỉ Alice và Bob đọc được nội dung bản rõ.
+   - Tính toàn vẹn (Integrity): Mọi chỉnh sửa trái phép trên bản mã hoặc khóa trao đổi đều bị phát hiện.
+   - Tính xác thực thực thể (Entity Authentication): Khóa công khai ECDH nhận được thực sự thuộc về đúng đối phương hợp lệ.
+   - Tính sẵn sàng (Availability): Phát hiện sớm can thiệp để hủy phiên không an toàn (lưu ý kẻ tấn công kiểm soát kênh vẫn có thể gây DoS bằng cách hủy gói tin).
+3. Các bên tham gia hợp lệ:
+   - Alice (Initiator): Bên khởi tạo phiên trao đổi khóa ECDH.
+   - Bob (Responder): Bên phản hồi phiên trao đổi khóa ECDH.
+4. Giả định kênh truyền thông:
+   - Kênh truyền thông công khai (không đáng tin cậy): Mọi dữ liệu gửi đi đều có thể bị Mallory quan sát, chặn, phát lại hoặc thay thế trước khi đến bên nhận.
+5. Năng lực kẻ tấn công Mallory:
+   - Mallory (Active Adversary / Dolev-Yao MITM): Kiểm soát hoàn toàn kênh truyền công khai.
+   - Nghe lén (Eavesdropping) toàn bộ khóa công khai, salt, nonce và bản mã đi qua kênh.
+   - Chặn (Intercept), xóa bỏ, phát lại (Replay), chỉnh sửa hoặc thay thế khóa công khai ECDH.
+   - Tự sinh các cặp khóa ECDH và ECDSA hợp lệ của riêng mình để mạo danh đối phương.
+   - Giới hạn hợp lý: Mallory KHÔNG biết khóa riêng của Alice/Bob và không phá được bài toán ECDLP trên P-256.
+6. Điểm yếu cốt lõi của ECDH thuần túy:
+   - ECDH thuần túy chỉ đảm bảo hai bên tính được chung một bí mật nếu nhận đúng khóa công khai của nhau, nhưng KHÔNG cung cấp cơ chế xác thực danh tính chủ sở hữu khóa công khai. Do đó, ECDH không xác thực dễ bị tấn công Man-in-the-Middle (MITM).
+7. Giả định tin cậy khi phòng chống bằng ECDSA:
+   - Khi bổ sung chữ ký số ECDSA để xác thực khóa phiên ECDH, hệ thống yêu cầu giả định tin cậy gốc: khóa công khai định danh dài hạn (Identity Public Key) của Alice và Bob phải được phân phối và xác thực từ trước (ví dụ qua CA/PKI hoặc đối chiếu fingerprint SHA-256 ngoài băng tại `data/demo_keys/`). Nếu không có gốc tin cậy cho khóa xác minh ECDSA, bản thân ECDSA cũng không tự động chống được MITM.
+8. Rủi ro an toàn còn lại:
+   - Rủi ro còn lại sau khi dùng ECDSA: (1) Nếu khóa riêng định danh dài hạn bị lộ, kẻ tấn công có thể mạo danh (tuy nhiên các phiên cũ vẫn an toàn nhờ tính chất Forward Secrecy của khóa ECDH tạm thời); (2) Mallory kiểm soát đường truyền vẫn có thể chặn/hủy gói tin gây từ chối dịch vụ (DoS - ảnh hưởng tính Sẵn sàng).
+
+========================================================================
+MÔ PHỎNG TẤN CÔNG MITM VÀO ECDH KHÔNG XÁC THỰC (CỤC BỘ)
+========================================================================
+[Bước 1-2] Alice gửi khóa công khai Q_A nhưng bị Mallory chặn:
+  Q_A gốc (65B)             : 043dd3315409813e710de620abac4e90676cb785a815c158...
+[Bước 3] Mallory thay thế bằng khóa của mình gửi cho Bob:
+  Q_M -> Bob (65B)          : 04a4fde9baeaa30abe8e370d80342c00279abcfc29367288...
+[Bước 4-5] Bob gửi Q_B nhưng bị Mallory chặn và thay thế gửi cho Alice:
+  Q_B gốc (65B)             : 04b7e0fb3ad2f6c78b4add634216abfb173134bbac5e16a1...
+  Q_M -> Alice (65B)        : 04f89a8551129db3abb3f1a18f43e778c6ba60b987e0de91...
+
+[Bước 6] So sánh Shared Secret (32 bytes) tại các bên:
+  S_Alice                   : c77bf7d1ee29733e2bf6f6c95442f9440c6780f536979f38697f1e0c4c78a7c3
+  S_Mallory_với_Alice       : c77bf7d1ee29733e2bf6f6c95442f9440c6780f536979f38697f1e0c4c78a7c3
+  S_Bob                     : e00ad92ce84d516ad09475fa122b003061fdfae78869dd9da91bc7acbdcd3868
+  S_Mallory_với_Bob         : e00ad92ce84d516ad09475fa122b003061fdfae78869dd9da91bc7acbdcd3868
+  => S_Alice == S_Bob?      : KHÔNG (Hai bên KHÔNG có chung khóa!)
+  => Mallory khớp cả 2 bên? : CÓ (MITM thành công!)
+
+[Bước 7-8] Truyền gói tin mã hóa (salt || nonce || ciphertext) qua kênh bị đánh chặn:
+  Alice gửi bản rõ          : Chuyen khoan 10.000.000 VND den tai khoan Bob.
+  Gói tin Alice (salt 16B)  : 979f319a2786dcdd2f975a41e5580cda
+  Mallory giải mã đọc được  : Chuyen khoan 10.000.000 VND den tai khoan Bob.
+  Mallory sửa & mã hóa lại  : Chuyen khoan 99.000.000 VND den tai khoan Mallory!
+  Gói tin Mallory (salt 16B): 02a9fa6f1565e58ce8d7179a3dc8cab5
+  Bob nhận và giải mã được  : Chuyen khoan 99.000.000 VND den tai khoan Mallory!
+
+KẾT LUẬN: ECDH không xác thực hoàn toàn mất an toàn trước kẻ tấn công chủ động (MITM).

@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Nguyen Dat\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: D:\NAM3\oantoanthongtin\DeTai10_ECC_ECDH_RSA
+plugins: anyio-4.15.1
+collecting ... collected 24 items
+
+tests/test_ecc_field.py::test_tc01_point_on_curve PASSED                 [  4%]
+tests/test_ecc_field.py::test_tc02_point_not_on_curve PASSED             [  8%]
+tests/test_ecc_field.py::test_tc03_add_with_infinity PASSED              [ 12%]
+tests/test_ecc_field.py::test_tc04_add_opposite_points PASSED            [ 16%]
+tests/test_ecc_field.py::test_tc05_scalar_multiplication_and_order PASSED [ 20%]
+tests/test_ecc_field.py::test_tc06_singular_curve_and_mod_inverse_edge_cases PASSED [ 25%]
+tests/test_ecc_field.py::test_tc07_hasse_bound PASSED                    [ 29%]
+tests/test_ecc_field.py::test_tc19_point_domain_and_strict_type_validation PASSED [ 33%]
+tests/test_ecdh.py::test_tc10_manual_ecdh_shared_secret_match PASSED     [ 37%]
+tests/test_ecdh.py::test_tc11_aes_gcm_encrypt_decrypt_and_tamper_rejection PASSED [ 41%]
+tests/test_ecdh.py::test_tc20_manual_ecdh_invalid_domain_and_key_nonce_lengths PASSED [ 45%]
+tests/test_ecdh_lib.py::test_tc12_library_ecdh_p256_success PASSED       [ 50%]
+tests/test_ecdh_lib.py::test_tc16_wrong_aes_key_rejected PASSED          [ 54%]
+tests/test_ecdh_lib.py::test_tc17_empty_and_large_payload_aes_gcm PASSED [ 58%]
+tests/test_ecdh_lib.py::test_tc21_library_ecdh_invalid_public_keys_and_lengths PASSED [ 62%]
+tests/test_mitm.py::test_tc13_mitm_succeeds_on_unauthenticated_ecdh PASSED [ 66%]
+tests/test_mitm_defense.py::test_tc14_valid_ecdsa_signature_allows_secure_ecdh PASSED [ 70%]
+tests/test_mitm_defense.py::test_tc15_tampered_ecdsa_signature_or_wrong_context_rejected PASSED [ 75%]
+tests/test_mitm_defense.py::test_tc18_wrong_identity_key_and_edge_messages PASSED [ 79%]
+tests/test_mitm_defense.py::test_tc22_demo_keys_loading_and_fingerprint_verification PASSED [ 83%]
+tests/test_mitm_defense.py::test_tc23_stateful_replay_attack_rejected PASSED [ 87%]
+tests/test_vectors.py::test_tc08_known_ecc_small_curve_vectors PASSED    [ 91%]
+tests/test_vectors.py::test_tc09_rfc5869_hkdf_sha256_test_vector PASSED  [ 95%]
+tests/test_vectors.py::test_tc24_alt_curve_and_benchmark_visualization_smoke PASSED [100%]
+
+============================= 24 passed in 1.30s ==============================

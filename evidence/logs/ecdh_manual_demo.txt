@@ -1,0 +1,17 @@
+=================================================================
+MINH HỌA CÔNG VIỆC 2A: ECDH TỰ CÀI ĐẶT (TRƯỜNG HỮU HẠN NHỎ)
+=================================================================
+Đường cong: y^2 ≡ x^3 + 2x + 2 (mod 17), điểm sinh G = (5, 1), cấp n = 19
+Lưu ý: Khóa riêng được sinh bằng `secrets` và KHÔNG in ra màn hình.
+Khóa công khai Alice Q_A = (10, 6)
+Khóa công khai Bob   Q_B = (6, 14)
+Shared secret Alice tính được S_A = (16, 4)
+Shared secret Bob   tính được S_B = (16, 4)
+Kiểm tra S_A == S_B: KHỚP
+Salt HKDF truyền kèm gói tin (16B): 9ac3e4a327d4eb553068358a65816845
+Khóa AES-256 dẫn xuất bằng HKDF khớp nhau: CÓ
+Mã hóa AES-GCM (nonce 12B hex)   : cc25fc6ddcbecb8cba02a777
+Bản rõ gốc     : Xin chào Bob! Đây là thông điệp thử nghiệm ECDH tự cài đặt.
+Bản giải mã    : Xin chào Bob! Đây là thông điệp thử nghiệm ECDH tự cài đặt.
+Thử sửa 1 byte ciphertext => AES-GCM từ chối (InvalidTag): ĐÃ TỪ CHỐI
+Cảnh báo: Đường cong nhỏ chỉ minh họa toán học, KHÔNG dùng cho thực tế.

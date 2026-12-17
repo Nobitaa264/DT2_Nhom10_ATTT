@@ -1,0 +1,22 @@
+=================================================================
+MINH HỌA CÔNG VIỆC 2B: ECDH BẰNG THƯ VIỆN CRYPTOGRAPHY (P-256)
+=================================================================
+Đường cong: SECP256R1 (NIST P-256)
+Khóa công khai Alice (X9.62, 65 bytes): 04f3b7c56c545c033cdc9428f358c70491a2802577b4bb27...
+Khóa công khai Bob   (X9.62, 65 bytes): 041ca7d131adb264eccbeed5f1e18c50c792fc8ee9142836...
+Shared secret khớp nhau (32 bytes): KHỚP
+Salt HKDF truyền kèm gói tin (16B): 1952807b69b6d37834aaff73eca158fd
+Khóa AES-256 dẫn xuất khớp nhau    : CÓ
+Bản rõ gốc  : Thông điệp bảo mật thực tế qua ECDH P-256 + HKDF + AES-GCM.
+Bản giải mã : Thông điệp bảo mật thực tế qua ECDH P-256 + HKDF + AES-GCM.
+Thử sửa ciphertext => AES-GCM từ chối: ĐÃ TỪ CHỐI
+
+--- ĐỐI CHIẾU ECDH TỰ CÀI ĐẶT (2A) VÀ THƯ VIỆN `cryptography` (2B) ---
+Tiêu chí                     | Phiên bản A (Tự cài đặt)       | Phiên bản B (cryptography)      
+------------------------------------------------------------------------------------------------
+Đường cong sử dụng           | p=17, a=2, b=2 (minh họa)      | SECP256R1 (NIST P-256)          
+Mức an toàn ước tính         | Không an toàn (chỉ học thuật)  | ~128-bit (chuẩn công nghiệp)    
+Nguồn ngẫu nhiên             | secrets.randbelow()            | OS CSPRNG qua OpenSSL           
+Hàm dẫn xuất khóa (KDF)      | HKDF-SHA256 (RFC 5869)         | HKDF-SHA256 (RFC 5869)          
+Mã hóa xác thực (AEAD)       | AES-256-GCM (nonce 96-bit)     | AES-256-GCM (nonce 96-bit)      
+Phòng chống MITM mặc định    | Không (chưa xác thực khóa)     | Không (cần chữ ký/PKI)          

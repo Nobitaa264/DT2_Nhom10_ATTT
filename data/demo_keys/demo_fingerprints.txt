@@ -1,0 +1,4 @@
+FINGERPRINT SHA-256 KHÓA ĐỊNH DANH MẪU (CHỈ DÙNG ĐỂ DEMO)
+================================================================
+Alice : 7D8F:3A50:9B4D:0E59:DBA7:E73D:E4A3:422D
+Bob   : 494C:D7D7:EAFC:231B:59CF:56C3:FA9C:FBFF
