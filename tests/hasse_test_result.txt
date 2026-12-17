@@ -1,0 +1,1 @@
+t tests/test_ecc_field.py -v

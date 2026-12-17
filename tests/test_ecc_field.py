@@ -131,3 +131,28 @@ def test_tc19_point_domain_and_strict_type_validation(demo_curve: EllipticCurve)
         demo_curve.scalar_mul(True, Point(5, 1))
     with pytest.raises(TypeError):
         EllipticCurve(17, True, 2)
+
+@pytest.mark.parametrize(
+    "p, a, b, expected_order",
+    [
+        (5, 1, 1, 9),
+        (7, 1, 1, 5),
+        (17, 2, 2, 19),
+        (19, 2, 3, 20),
+        (23, 1, 1, 28),
+    ],
+)
+def test_hasse_bound_multiple_curves(
+    p: int,
+    a: int,
+    b: int,
+    expected_order: int,
+) -> None:
+    """Kiểm tra Hasse trên nhiều đường cong Elliptic."""
+    curve = EllipticCurve(p, a, b)
+
+    order, lower, upper, is_valid = curve.check_hasse_bound()
+
+    assert order == expected_order
+    assert lower <= order <= upper
+    assert is_valid is True
