@@ -1,6 +1,6 @@
 """
-Module cài đặt giao thức ECDH phiên bản tự viết (Phiên bản A – Minh họa học thuật).
-Tác giả: [Họ tên - MSSV] (Thành viên 3 – ECDH tự cài đặt).
+Module cài đặt giao thức ECDH phiên bản tự viết (Phiên bản A - Minh họa học thuật).
+Tác giả: [Dương Quang Sơn - 3120224123] (Thành viên 3 - ECDH tự cài đặt).
 
 Bao gồm:
 1. Sinh khóa bằng nguồn ngẫu nhiên an toàn `secrets`.
