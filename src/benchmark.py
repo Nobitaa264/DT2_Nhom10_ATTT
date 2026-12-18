@@ -1,6 +1,6 @@
 """
 Module đo đạc và so sánh hiệu năng thực tế giữa ECC (SECP256R1/P-256) và RSA (RSA-3072).
-Tác giả: [Họ tên - MSSV] (Thành viên 5 – Benchmark).
+Tác giả: [Nguyễn Phạm Tiến Dũng-3120224032] (Thành viên 5 – Benchmark).
 
 Tiêu chí đo:
 1. Thời gian sinh khóa (Keygen).
@@ -186,7 +186,7 @@ def run_benchmark(
     rsa_keygen_stats = _measure_operation(
         lambda: rsa.generate_private_key(public_exponent=65537, key_size=RSA_KEY_SIZE_BITS),
         rounds=rsa_keygen_rounds,
-        warmup=1,
+        warmup=BENCHMARK_WARMUP_ROUNDS,
     )
     rsa_priv = rsa.generate_private_key(public_exponent=65537, key_size=RSA_KEY_SIZE_BITS)
     rsa_pub = rsa_priv.public_key()
