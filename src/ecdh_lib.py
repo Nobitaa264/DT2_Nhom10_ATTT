@@ -1,12 +1,12 @@
 """
 Module cài đặt giao thức ECDH bằng thư viện chuẩn `cryptography` (Phiên bản B – Chuẩn thực tế).
-Tác giả: [Họ tên - MSSV] (Thành viên 4 – ECDH bằng thư viện).
+Tác giả: [Lê Minh Quân_3120224116] (Thành viên 4 – ECDH bằng thư viện).
 
 Sử dụng:
 - Đường cong chuẩn NIST P-256 (SECP256R1), mức an toàn ước tính ~128 bit.
 - Trao đổi khóa ECDH kèm kiểm tra điểm công khai hợp lệ định dạng X9.62.
 - Dẫn xuất khóa đối xứng bằng HKDF-SHA256 (RFC 5869).
-- Mã hóa/giải mã xác thực bằng AES-256-GCM.
+- Mã hóa/giải mã xác thực bằng AES-256-GCMt.
 """
 
 from __future__ import annotations

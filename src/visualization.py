@@ -1,6 +1,6 @@
 """
 Module trực quan hóa đồ thị điểm đường cong Elliptic và biểu đồ benchmark.
-Tác giả: [Họ tên - MSSV] (Thành viên 1 – Đồ thị ECC) & [Họ tên - MSSV] (Thành viên 5 – Biểu đồ Benchmark).
+Tác giả: Trương Gia Thịnh - 3120224138 (Thành viên 1 – Đồ thị ECC) & [Nguyễn Phạm Tiến Dũng - 3120224032] (Thành viên 5 – Biểu đồ Benchmark).
 
 Sử dụng API hướng đối tượng thuần túy `matplotlib.figure.Figure` (không qua state-machine
 toàn cục `matplotlib.pyplot`) để đảm bảo an toàn đa luồng tuyệt đối (thread-safe) khi
@@ -182,7 +182,7 @@ def build_benchmark_figures(summary_rows: List[Dict[str, Any]]) -> Dict[str, Fig
     ax2.set_ylabel("Kích thước (bytes)")
     ax2.set_title("So sánh kích thước khóa và chữ ký: ECC P-256 vs RSA-3072")
     ax2.set_xticks(x_pos2)
-    ax2.set_xticklabels(["Khóa công khai (DER)", "Khóa riêng (DER)", "Chữ ký số (DER/Bytes)"])
+    ax2.set_xticklabels(["Khóa công khai (DER)", "Khóa riêng (PKCS#8 DER)", "Chữ ký số (DER / Raw Bytes)"])
     ax2.legend(loc="upper right")
     ax2.grid(True, axis="y", linestyle=":", alpha=0.6)
 

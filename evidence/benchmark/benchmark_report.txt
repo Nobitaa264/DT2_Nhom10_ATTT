@@ -2,10 +2,10 @@
 MINH HỌA CÔNG VIỆC 3: BENCHMARK ECC (P-256) VS RSA (3072-BIT)
 ================================================================================
 Hệ điều hành: Windows 11 (AMD64)
-CPU         : 13th Gen Intel(R) Core(TM) i5-13500HX (20 luồng)
-RAM         : 15.7 GB
-Python      : 3.13.2
-cryptography: 51.0.0
+CPU         : 12th Gen Intel(R) Core(TM) i7-12700H (20 luồng)
+RAM         : 15.6 GB
+Python      : 3.13.15
+cryptography: 51.0.1
 Đường cong  : SECP256R1 (NIST P-256) vs RSA-3072
 Bản tin thử : 1024 bytes
 
@@ -15,22 +15,22 @@ mức an toàn ước tính ~128 bit (NIST SP 800-57). Số liệu đo trực ti
 1. BẢNG SO SÁNH THỜI GIAN THỰC THI (ms):
 Thuật toán   | Tác vụ   | Vòng  | Trung bình  | Trung vị   | Độ lệch chuẩn | Min       | Max      
 --------------------------------------------------------------------------------------------
-ECC_P256     | Keygen   | 50    | 0.0123      | 0.0121     | 0.0008        | 0.0114    | 0.0161   
-ECC_P256     | Sign     | 50    | 0.0200      | 0.0195     | 0.0016        | 0.0190    | 0.0284   
-ECC_P256     | Verify   | 50    | 0.0536      | 0.0520     | 0.0069        | 0.0511    | 0.0987   
-RSA_3072     | Keygen   | 25    | 117.1738    | 105.4826   | 72.7253       | 26.6834   | 345.2695 
-RSA_3072     | Sign     | 30    | 1.5178      | 1.5258     | 0.1481        | 1.3188    | 2.1259   
-RSA_3072     | Verify   | 30    | 0.0399      | 0.0399     | 0.0003        | 0.0396    | 0.0405   
+ECC_P256     | Keygen   | 50    | 0.0268      | 0.0273     | 0.0149        | 0.0135    | 0.0861   
+ECC_P256     | Sign     | 50    | 0.0228      | 0.0217     | 0.0073        | 0.0212    | 0.0731   
+ECC_P256     | Verify   | 50    | 0.0776      | 0.0573     | 0.0354        | 0.0566    | 0.1959   
+RSA_3072     | Keygen   | 25    | 107.4546    | 98.5667    | 63.0560       | 28.9678   | 266.3370 
+RSA_3072     | Sign     | 30    | 1.3599      | 1.3208     | 0.1243        | 1.2535    | 1.7987   
+RSA_3072     | Verify   | 30    | 0.0348      | 0.0331     | 0.0054        | 0.0327    | 0.0566   
 
 2. BẢNG SO SÁNH KÍCH THƯỚC KHÓA VÀ CHỮ KÝ (bytes):
 Thành phần             | ECC P-256 (bytes)            | RSA-3072 (bytes)   | Gọn hơn   
 --------------------------------------------------------------------------------------
 Khóa công khai (DER)   | 91                           | 422                | 4.64x
-Khóa riêng (PKCS#8)    | 138                          | 1795               | 13.01x
+Khóa riêng (PKCS#8)    | 138                          | 1794               | 13.00x
 Chữ ký số              | 71 (DER 70-72B; raw 64B)     | 384                | 5.41x
 
 3. TRẢ LỜI CÂU HỎI TRỌNG TÂM ĐỀ TÀI 10 (Cùng mức an toàn ~128-bit):
-  - Sinh khóa (Keygen)  : ECC P-256 nhanh hơn RSA-3072 khoảng 9,563.6 lần.
-  - Ký số (Sign)        : ECC P-256 nhanh hơn RSA-3072 khoảng 75.9 lần.
-  - Xác minh (Verify)   : RSA-3072 xác minh nhanh hơn ECC P-256 khoảng 1.34 lần (nhờ mũ công khai nhỏ e = 65537).
-  - Độ gọn dữ liệu      : ECC P-256 có khóa công khai gọn hơn 4.64x, khóa riêng gọn hơn 13.01x, chữ ký DER gọn hơn 5.41x.
+  - Sinh khóa (Keygen)  : ECC P-256 nhanh hơn RSA-3072 khoảng 4,008.3 lần.
+  - Ký số (Sign)        : ECC P-256 nhanh hơn RSA-3072 khoảng 59.5 lần.
+  - Xác minh (Verify)   : RSA-3072 xác minh nhanh hơn ECC P-256 khoảng 2.23 lần (nhờ mũ công khai nhỏ e = 65537).
+  - Độ gọn dữ liệu      : ECC P-256 có khóa công khai gọn hơn 4.64x, khóa riêng gọn hơn 13.00x, chữ ký DER gọn hơn 5.41x.

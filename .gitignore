@@ -19,6 +19,17 @@ htmlcov/
 .vscode/
 .idea/
 
-# OS
+# OS & Office temp / archives
 Thumbs.db
 .DS_Store
+~$*
+*.zip
+
+# Docs, Slides & Demo Video (giữ ở máy local để nộp, không push lên GitHub)
+*.pptx
+*.ppt
+*.docx
+*.doc
+BaoCao.pdf
+Slide.pdf
+video_demo.mp4

@@ -33,27 +33,27 @@ MÔ HÌNH MỐI ĐE DỌA (THREAT MODEL) – GIAO THỨC ECDH
 MÔ PHỎNG TẤN CÔNG MITM VÀO ECDH KHÔNG XÁC THỰC (CỤC BỘ)
 ========================================================================
 [Bước 1-2] Alice gửi khóa công khai Q_A nhưng bị Mallory chặn:
-  Q_A gốc (65B)             : 043dd3315409813e710de620abac4e90676cb785a815c158...
+  Q_A gốc (65B)             : 043de182097d95412f0740b4709626a0f686857b040d4d77...
 [Bước 3] Mallory thay thế bằng khóa của mình gửi cho Bob:
-  Q_M -> Bob (65B)          : 04a4fde9baeaa30abe8e370d80342c00279abcfc29367288...
+  Q_M -> Bob (65B)          : 043310d929dc04b58acbaa75e23e879f1c2c97704c802565...
 [Bước 4-5] Bob gửi Q_B nhưng bị Mallory chặn và thay thế gửi cho Alice:
-  Q_B gốc (65B)             : 04b7e0fb3ad2f6c78b4add634216abfb173134bbac5e16a1...
-  Q_M -> Alice (65B)        : 04f89a8551129db3abb3f1a18f43e778c6ba60b987e0de91...
+  Q_B gốc (65B)             : 0450104f960b5310d638a6f2f5c45d80a604f35a1179b920...
+  Q_M -> Alice (65B)        : 04d1938d3c0466b796cddbddf653242599d85022df3b202f...
 
 [Bước 6] So sánh Shared Secret (32 bytes) tại các bên:
-  S_Alice                   : c77bf7d1ee29733e2bf6f6c95442f9440c6780f536979f38697f1e0c4c78a7c3
-  S_Mallory_với_Alice       : c77bf7d1ee29733e2bf6f6c95442f9440c6780f536979f38697f1e0c4c78a7c3
-  S_Bob                     : e00ad92ce84d516ad09475fa122b003061fdfae78869dd9da91bc7acbdcd3868
-  S_Mallory_với_Bob         : e00ad92ce84d516ad09475fa122b003061fdfae78869dd9da91bc7acbdcd3868
+  S_Alice                   : 844a98a2d4e8a90749367295c1d1a212d2e6b6bf04683edb47cde26c5bec1e58
+  S_Mallory_với_Alice       : 844a98a2d4e8a90749367295c1d1a212d2e6b6bf04683edb47cde26c5bec1e58
+  S_Bob                     : 9dc3ed1b3b54a2629deb213e36b52f135ef705656d13bd871cfb0e2d46d60c95
+  S_Mallory_với_Bob         : 9dc3ed1b3b54a2629deb213e36b52f135ef705656d13bd871cfb0e2d46d60c95
   => S_Alice == S_Bob?      : KHÔNG (Hai bên KHÔNG có chung khóa!)
   => Mallory khớp cả 2 bên? : CÓ (MITM thành công!)
 
 [Bước 7-8] Truyền gói tin mã hóa (salt || nonce || ciphertext) qua kênh bị đánh chặn:
-  Alice gửi bản rõ          : Chuyen khoan 10.000.000 VND den tai khoan Bob.
-  Gói tin Alice (salt 16B)  : 979f319a2786dcdd2f975a41e5580cda
-  Mallory giải mã đọc được  : Chuyen khoan 10.000.000 VND den tai khoan Bob.
+  Alice gửi bản rõ          : Giao dich chuyen khoan 10.000.000 VND cho Bob.
+  Gói tin Alice (salt 16B)  : 5812dd4153c2531d45304dfadc02e62d
+  Mallory giải mã đọc được  : Giao dich chuyen khoan 10.000.000 VND cho Bob.
   Mallory sửa & mã hóa lại  : Chuyen khoan 99.000.000 VND den tai khoan Mallory!
-  Gói tin Mallory (salt 16B): 02a9fa6f1565e58ce8d7179a3dc8cab5
+  Gói tin Mallory (salt 16B): 8a0f45e0ec1573254e488667b25ce71a
   Bob nhận và giải mã được  : Chuyen khoan 99.000.000 VND den tai khoan Mallory!
 
 KẾT LUẬN: ECDH không xác thực hoàn toàn mất an toàn trước kẻ tấn công chủ động (MITM).
