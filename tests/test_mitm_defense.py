@@ -1,7 +1,7 @@
 """
 Kiểm thử cơ chế phòng chống MITM bằng chữ ký số ECDSA gắn ngữ cảnh phiên,
 xác thực fingerprint từ `data/demo_keys/` và chống tấn công phát lại (Replay Attack).
-Tác giả: [Họ tên - MSSV] (Thành viên 2 – Kiểm định và báo cáo).
+Tác giả: Phạm Huy Hoàng - 3120224062 (Thành viên 2 – Kiểm định và báo cáo).
 """
 
 from pathlib import Path
